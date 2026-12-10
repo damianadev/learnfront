@@ -7,15 +7,20 @@ defineProps({
             return ['success', 'danger', 'warning', 'info'].includes(value);
         }
     },
-    text: {
+    title: {
         type: String,
-        required: true
+        required: false
     }
 });
 </script>
 
 <template>
-    <div class="notification" :class="`is-${type}`">
-        {{ text }}
-    </div>
+    <article class="message" :class="`is-${type}`">
+        <div v-if="title" class="message-header">
+            <p>{{ title }}</p>
+        </div>
+        <div class="message-body">
+            <slot />
+        </div>
+    </article>
 </template>
