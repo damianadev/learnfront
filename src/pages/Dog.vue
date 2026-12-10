@@ -2,8 +2,9 @@
 import axios from 'axios';
 import { ref, onMounted } from 'vue';
 import Message from '../components/Message.vue';
+import DogCard from '../components/DogCard.vue';
 
-const APIurl = 'https://dog.ceo/api/breeds/image/random/12';
+const APIurl = 'https://dog.ceo/api/breeds/image/random/16';
 
 let dogs = ref([]);
 let loading = ref(false);
@@ -43,13 +44,7 @@ onMounted(() => {
 
             <div class="columns is-multiline">
                 <div class="column is-3" v-for="dog in dogs" :key="dog">
-                    <div class="card">
-                        <div class="card-image">
-                            <figure class="image is-4by3">
-                                <img :src="dog" alt="Dog">
-                            </figure>
-                        </div>
-                    </div>
+                    <DogCard :dog="dog"></DogCard>
                 </div>
             </div>
 
