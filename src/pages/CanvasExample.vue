@@ -421,6 +421,109 @@ onUnmounted(() => {
     cancelAnimationFrame(solarAnimationId);
 });
 
+let advancedBallAnimationId;
+let advancedBallCanvas;
+let advancedBallMouseMove;
+let advancedBallClick;
+
+onMounted(() => {
+    const canvas = document.getElementById("bouncing-ball");
+    const ctx = canvas.getContext("2d");
+
+    advancedBallCanvas = canvas;
+
+    let running = false;
+
+    const ball = {
+        x: 100,
+        y: 100,
+        vx: 5,
+        vy: 1,
+        radius: 25,
+        color: "blue",
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+    };
+
+    function draw() {
+        // Create trailing effect
+        ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Draw the ball
+        ball.draw();
+
+        // Update position
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Add acceleration
+        ball.vy *= 0.99;
+        ball.vy += 0.25;
+
+        // Bounce from top and bottom
+        if (
+            ball.y + ball.vy > canvas.height - ball.radius ||
+            ball.y + ball.vy < ball.radius
+        ) {
+            ball.vy = -ball.vy * 0.8;
+        }
+
+        // Bounce from left and right
+        if (
+            ball.x + ball.vx > canvas.width - ball.radius ||
+            ball.x + ball.vx < ball.radius
+        ) {
+            ball.vx = -ball.vx * 0.8;
+        }
+
+        advancedBallAnimationId = requestAnimationFrame(draw);
+    }
+
+    // Move the ball with the mouse
+    advancedBallMouseMove = (e) => {
+        if (!running) {
+            const rect = canvas.getBoundingClientRect();
+
+            ball.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            ball.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ball.draw();
+        }
+    };
+
+    // Release the ball with a click
+    advancedBallClick = () => {
+        if (!running) {
+            running = true;
+            advancedBallAnimationId = requestAnimationFrame(draw);
+        }
+    };
+
+    canvas.addEventListener("mousemove", advancedBallMouseMove);
+    canvas.addEventListener("click", advancedBallClick);
+
+    // Draw the ball initially
+    ball.draw();
+});
+
+// Stop animation and remove events when leaving the page
+onUnmounted(() => {
+    cancelAnimationFrame(advancedBallAnimationId);
+
+    if (advancedBallCanvas) {
+        advancedBallCanvas.removeEventListener("mousemove", advancedBallMouseMove);
+        advancedBallCanvas.removeEventListener("click", advancedBallClick);
+    }
+});
+
 
 </script>
 <template>
@@ -447,6 +550,10 @@ onUnmounted(() => {
 
     <h1 class="title">Basic animations</h1>
     <canvas id="solar-system" width="1400" height="600"></canvas>
+
+    <h1 class="title">Advanced animations - Bouncing ball</h1>
+    <p>Move the ball with your mouse and click to release it.</p>
+    <canvas id="bouncing-ball" width="1400" height="600"></canvas>
 
 </template>
 <style scoped>
