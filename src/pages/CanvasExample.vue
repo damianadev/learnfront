@@ -16,7 +16,7 @@ onMounted(() => {
 
 onMounted(() => {
 
-    const canvas = document.getElementById("shapes")
+    const canvas = document.getElementById("shapes");
     const ctx = canvas.getContext("2d");
 
     // Rectangles
@@ -74,7 +74,7 @@ onMounted(() => {
 
 onMounted(() => {
 
-    const canvas = document.getElementById("styles")
+    const canvas = document.getElementById("styles");
     const ctx = canvas.getContext("2d");
 
     // Colors
@@ -157,6 +157,76 @@ onMounted(() => {
     ctx.fillRect(1100, 30, 100, 70);
 });
 
+onMounted(() => {
+    const canvas = document.getElementById("text");
+    const ctx = canvas.getContext("2d");
+
+    // fillText
+    ctx.font = "40px Arial";
+    ctx.fillStyle = "blue";
+    ctx.fillText("Hello Canvas!", 20, 60);
+
+    // strokeText
+    ctx.font = "40px Arial";
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 2;
+    ctx.strokeText("Hello Canvas!", 20, 130);
+
+    // Different fonts
+    ctx.fillStyle = "black";
+    ctx.font = "30px Arial";
+    ctx.fillText("Arial font", 20, 200);
+
+    ctx.font = "italic 30px Georgia";
+    ctx.fillText("Georgia italic", 20, 250);
+
+    ctx.font = "bold 30px monospace";
+    ctx.fillText("Monospace bold", 20, 300);
+
+    // Text alignment
+    ctx.font = "25px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText("Left", 300, 100);
+
+    ctx.textAlign = "center";
+    ctx.fillText("Center", 400, 100);
+
+    ctx.textAlign = "right";
+    ctx.fillText("Right", 500, 100);
+
+    // Text baseline
+    ctx.textAlign = "left";
+    ctx.font = "25px Arial";
+
+    ctx.textBaseline = "top";
+    ctx.fillText("Top", 700, 50);
+
+    ctx.textBaseline = "middle";
+    ctx.fillText("Middle", 700, 120);
+
+    ctx.textBaseline = "bottom";
+    ctx.fillText("Bottom", 700, 190);
+
+    // Direction
+    ctx.direction = "ltr";
+    ctx.fillText("Left to right", 950, 100);
+
+    ctx.direction = "rtl";
+    ctx.fillText("Right to left", 950, 150);
+
+    // Measure text
+    ctx.direction = "ltr";
+    ctx.font = "30px Arial";
+
+    const text = "Measure this text";
+    const textWidth = ctx.measureText(text).width;
+
+    ctx.fillText(text, 20, 400);
+
+    ctx.font = "20px Arial";
+    ctx.fillText("Text width: " + textWidth.toFixed(2) + " px", 20, 440);
+});
+
 </script>
 <template>
     <h1 class="title">Basic usage of canvas</h1>
@@ -167,6 +237,9 @@ onMounted(() => {
 
     <h1 class="title">Applying styles and colors</h1>
     <canvas id="styles" width="1400" height="600"></canvas>
+
+    <h1 class="title">Drawing text</h1>
+    <canvas id="text" width="1400" height="600"></canvas>
 
 </template>
 <style scoped>
