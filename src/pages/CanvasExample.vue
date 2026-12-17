@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
+import Btn from '../components/Btn.vue';
 
 onMounted(() => {
 
@@ -525,6 +526,68 @@ onUnmounted(() => {
 });
 
 
+onMounted(() => {
+    const canvas = document.getElementById("pixel-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const img = new Image();
+    img.src = "/dog.jpg";
+
+    img.onload = () => {
+        // Draw original image
+        ctx.drawImage(img, 0, 0, 600, 400);
+
+        // Save original pixel data
+        const originalImage = ctx.getImageData(0, 0, 600, 400);
+
+        // Grayscale
+        function grayscale() {
+            const imageData = ctx.createImageData(originalImage);
+            const data = imageData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const average = (
+                    originalImage.data[i] +
+                    originalImage.data[i + 1] +
+                    originalImage.data[i + 2]
+                ) / 3;
+
+                data[i] = average;
+                data[i + 1] = average;
+                data[i + 2] = average;
+                data[i + 3] = originalImage.data[i + 3];
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        // Invert colors
+        function invert() {
+            const imageData = ctx.createImageData(originalImage);
+            const data = imageData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                data[i] = 255 - originalImage.data[i];
+                data[i + 1] = 255 - originalImage.data[i + 1];
+                data[i + 2] = 255 - originalImage.data[i + 2];
+                data[i + 3] = originalImage.data[i + 3];
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        // Original image
+        function original() {
+            ctx.putImageData(originalImage, 0, 0);
+        }
+
+        // Connect buttons
+        document.getElementById("original-btn").addEventListener("click", original);
+        document.getElementById("grayscale-btn").addEventListener("click", grayscale);
+        document.getElementById("invert-btn").addEventListener("click", invert);
+    };
+});
+
 </script>
 <template>
     <h1 class="title">Basic usage of canvas</h1>
@@ -554,6 +617,15 @@ onUnmounted(() => {
     <h1 class="title">Advanced animations - Bouncing ball</h1>
     <p>Move the ball with your mouse and click to release it.</p>
     <canvas id="bouncing-ball" width="1400" height="600"></canvas>
+
+    <h1 class="title">Pixel manipulation</h1>
+    <canvas id="pixel-canvas" width="1400" height="600"></canvas>
+
+    <div>
+        <Btn id="original-btn" color="info">Original</Btn>
+        <Btn id="grayscale-btn" color="info">Grayscale</Btn>
+        <Btn id="invert-btn" color="info">Invert colors</Btn>
+    </div>
 
 </template>
 <style scoped>
