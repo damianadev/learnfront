@@ -298,6 +298,56 @@ onMounted(() => {
     ctx.restore();
 });
 
+
+onMounted(() => {
+    const canvas = document.getElementById("compositing");
+    const ctx = canvas.getContext("2d");
+
+    // globalCompositeOperation
+    ctx.fillStyle = "blue";
+    ctx.fillRect(30, 30, 200, 150);
+
+    // Remove a circle from the blue rectangle
+    ctx.globalCompositeOperation = "destination-out";
+
+    ctx.beginPath();
+    ctx.arc(130, 105, 50, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Reset compositing mode
+    ctx.globalCompositeOperation = "source-over";
+
+    // Clipping
+    ctx.save();
+
+    // Create a circular clipping area
+    ctx.beginPath();
+    ctx.arc(450, 105, 80, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Draw gradient background inside the circle
+    const gradient = ctx.createLinearGradient(370, 25, 530, 185);
+    gradient.addColorStop(0, "darkblue");
+    gradient.addColorStop(1, "lightblue");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(370, 25, 160, 160);
+
+    // Draw stars inside the circle
+    for (let i = 0; i < 30; i++) {
+        const x = 370 + Math.random() * 160;
+        const y = 25 + Math.random() * 160;
+
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+});
+
+
 </script>
 <template>
     <h1 class="title">Basic usage of canvas</h1>
@@ -317,6 +367,9 @@ onMounted(() => {
 
     <h1 class="title">Transformations</h1>
     <canvas id="transformations" width="1400" height="600"></canvas>
+
+    <h1 class="title">Compositing and clipping</h1>
+    <canvas id="compositing" width="1400" height="600"></canvas>
 
 </template>
 <style scoped>
