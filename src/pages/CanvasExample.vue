@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 
 onMounted(() => {
 
@@ -347,6 +347,80 @@ onMounted(() => {
     ctx.restore();
 });
 
+let solarAnimationId;
+
+onMounted(() => {
+    const canvas = document.getElementById("solar-system");
+    const ctx = canvas.getContext("2d");
+
+    let angle = 0;
+
+    function draw() {
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Save canvas state
+        ctx.save();
+
+        // Move origin to the center
+        ctx.translate(700, 300);
+
+        // Draw the Sun
+        ctx.beginPath();
+        ctx.fillStyle = "orange";
+        ctx.arc(0, 0, 50, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw Earth's orbit
+        ctx.beginPath();
+        ctx.strokeStyle = "gray";
+        ctx.arc(0, 0, 200, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Move Earth around the Sun
+        ctx.rotate(angle);
+        ctx.translate(200, 0);
+
+        // Draw Earth
+        ctx.beginPath();
+        ctx.fillStyle = "blue";
+        ctx.arc(0, 0, 25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw Moon's orbit
+        ctx.beginPath();
+        ctx.strokeStyle = "lightgray";
+        ctx.arc(0, 0, 50, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Move Moon around Earth
+        ctx.rotate(angle * 3);
+        ctx.translate(50, 0);
+
+        // Draw Moon
+        ctx.beginPath();
+        ctx.fillStyle = "white";
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Restore canvas state
+        ctx.restore();
+
+        // Increase animation angle
+        angle += 0.01;
+
+        // Request next animation frame
+        solarAnimationId = requestAnimationFrame(draw);
+    }
+
+    draw();
+});
+
+// Stop animation when leaving the page
+onUnmounted(() => {
+    cancelAnimationFrame(solarAnimationId);
+});
+
 
 </script>
 <template>
@@ -370,6 +444,9 @@ onMounted(() => {
 
     <h1 class="title">Compositing and clipping</h1>
     <canvas id="compositing" width="1400" height="600"></canvas>
+
+    <h1 class="title">Basic animations</h1>
+    <canvas id="solar-system" width="1400" height="600"></canvas>
 
 </template>
 <style scoped>
