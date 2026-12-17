@@ -250,6 +250,54 @@ onMounted(() => {
     };
 });
 
+onMounted(() => {
+    const canvas = document.getElementById("transformations");
+    const ctx = canvas.getContext("2d");
+
+    // Save and restore
+    ctx.fillStyle = "black";
+    ctx.fillRect(20, 20, 120, 120);
+
+    ctx.save();
+
+    ctx.fillStyle = "blue";
+    ctx.fillRect(40, 40, 120, 120);
+
+    ctx.save();
+
+    ctx.fillStyle = "white";
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(60, 60, 120, 120);
+
+    ctx.restore();
+    ctx.fillRect(80, 80, 60, 60);
+
+    ctx.restore();
+
+    // Translate
+    ctx.save();
+    ctx.translate(300, 30);
+    ctx.fillStyle = "green";
+    ctx.fillRect(0, 0, 100, 100);
+    ctx.restore();
+
+    // Rotate
+    ctx.save();
+    ctx.translate(550, 100);
+    ctx.rotate((Math.PI / 180) * 45);
+    ctx.fillStyle = "red";
+    ctx.fillRect(-50, -50, 100, 100);
+    ctx.restore();
+
+    // Scale
+    ctx.save();
+    ctx.translate(700, 30);
+    ctx.scale(1.5, 1.5);
+    ctx.fillStyle = "purple";
+    ctx.fillRect(0, 0, 100, 70);
+    ctx.restore();
+});
+
 </script>
 <template>
     <h1 class="title">Basic usage of canvas</h1>
@@ -267,6 +315,8 @@ onMounted(() => {
     <h1 class="title">Using images</h1>
     <canvas id="images" width="1400" height="600"></canvas>
 
+    <h1 class="title">Transformations</h1>
+    <canvas id="transformations" width="1400" height="600"></canvas>
 
 </template>
 <style scoped>
