@@ -6,12 +6,9 @@ Failis CanvasExample.vue kasutasin iga teema jaoks eraldi `<canvas>` elementi ja
 
 ## Canvas optimeerimine
 
-- **Kasuta `requestAnimationFrame()` meetodit** – Kasutasin seda animatsioonide tegemiseks, et need töötaksid sujuvalt.
-
-- **Kasuta `clearRect()` meetodit** – Kasutasin seda eelmise kaadri kustutamiseks enne uue joonistamist.
-
-- **Peata animatsioonid, kui neid enam vaja ei ole** – Kasutasin `onUnmounted()` ja `cancelAnimationFrame()` meetodeid, et animatsioonid lehelt lahkumisel peatada.
-
+- Kasutasin requestAnimationFrame() meetodit, et animatsioonid töötaksid sujuvalt.
+- Kasutasin clearRect() meetodit, et kustutada eelmine kaader enne uue joonistamist.
+- Kasutasin onUnmounted() ja cancelAnimationFrame() meetodeid, et peatada animatsioonid lehelt lahkumisel.
 
 ## In this project
 - Bun
