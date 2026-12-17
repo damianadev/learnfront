@@ -227,6 +227,29 @@ onMounted(() => {
     ctx.fillText("Text width: " + textWidth.toFixed(2) + " px", 20, 440);
 });
 
+onMounted(() => {
+    const canvas = document.getElementById("images");
+    const ctx = canvas.getContext("2d");
+
+    const img = new Image();
+    img.src = "/dog.jpg";
+
+    img.onload = () => {
+        // Original image
+        ctx.drawImage(img, 20, 20);
+
+        // Scaled image
+        ctx.drawImage(img, 600, 20, 200, 150);
+
+        // Cropped image
+        ctx.drawImage(
+            img,
+            100, 100, 200, 150,
+            900, 20, 200, 150
+        );
+    };
+});
+
 </script>
 <template>
     <h1 class="title">Basic usage of canvas</h1>
@@ -240,6 +263,10 @@ onMounted(() => {
 
     <h1 class="title">Drawing text</h1>
     <canvas id="text" width="1400" height="600"></canvas>
+
+    <h1 class="title">Using images</h1>
+    <canvas id="images" width="1400" height="600"></canvas>
+
 
 </template>
 <style scoped>
